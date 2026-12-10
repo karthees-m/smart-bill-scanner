@@ -4,7 +4,7 @@
 [![Vite](https://img.shields.io/badge/Vite-8-115e59?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Firebase](https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-0f766e?logo=firebase&logoColor=white)](https://firebase.google.com/)
 [![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-14b8a6)](https://vite-pwa-org.netlify.app/)
-[![Deployment](https://img.shields.io/badge/Deployed%20On-Vercel-0f172a?logo=vercel&logoColor=white)](https://smart-bill-scanner.vercel.app/)
+[![Deployment](https://img.shields.io/badge/Deployed%20On-Vercel-0f172a?logo=vercel&logoColor=white)](https://vercel.com/)
 
 A responsive, mobile-first Progressive Web App (PWA) for scanning receipts, extracting vendor, date, GST, and total amounts, managing a cloud-synced expense ledger with sequential daily bill IDs (`BILL-YYYYMMDD-001`), tracking monthly spend on a calendar, and exporting statements to PDF, CSV, and Excel.
 
@@ -117,9 +117,12 @@ npm run build
 npm run preview
 ```
 
-### 3. Live Deployment
+### 3. Deploy to Vercel
 
-Hosted on Vercel at [https://smart-bill-scanner.vercel.app/](https://smart-bill-scanner.vercel.app/) with environment variables configured for Firebase Auth and Firestore, and `smart-bill-scanner.vercel.app` added to Firebase **Authorized domains**.
+1. Push the repository to GitHub (`main` branch).
+2. Import the repository into **Vercel** and set build command `npm run build` and output directory `dist`.
+3. Add all `VITE_FIREBASE_*` environment variables in **Vercel Project Settings -> Environment Variables**.
+4. Add the deployed `*.vercel.app` domain under **Firebase Console -> Authentication -> Settings -> Authorized domains**.
 
 ---
 
