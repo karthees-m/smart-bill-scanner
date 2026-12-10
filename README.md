@@ -16,11 +16,23 @@ A responsive, mobile-first Progressive Web App (PWA) for scanning receipts, extr
 
 ```mermaid
 flowchart LR
-    A[React + Vite PWA UI] --> B[Receipt Extractor]
-    A --> C[Firebase Auth]
-    A --> D[Cloud Firestore]
-    A --> E[Service Worker & Manifest]
-    F[Vercel Hosting] --> A
+    subgraph Client["Client (React + Vite PWA)"]
+        UI["Navbar, Scanner, Ledger, Filters, Calendar, Profile"]
+        SW["Service Worker & Web Manifest"]
+        OCR["Receipt Extractor (receiptExtractor.js)"]
+    end
+
+    subgraph Cloud["Firebase & Hosting"]
+        Auth["Firebase Auth (Google Sign-In)"]
+        FS["Cloud Firestore (User Bills & Profile)"]
+        Vercel["Vercel Edge & Static Hosting"]
+    end
+
+    UI --> OCR
+    UI --> Auth
+    UI --> FS
+    UI <--> SW
+    Vercel -.-> UI
 ```
 
 ---
@@ -29,11 +41,13 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A[Tap to Scan or Upload Receipt] --> B[Camera Viewfinder or File Input]
-    B --> C[Extract Vendor, Date, GST & Total]
-    C --> D[Preview Data & Check Duplicate or GST]
-    D --> E[Save Bill to Firestore]
-    E --> F[Ledger, Filters, Calendar & Export]
+    A["Tap to Scan / Upload Receipt"] --> B["Live Camera Viewfinder or File Picker"]
+    B --> C["Capture Photo & Extract Details (Vendor, Date, GST, Total)"]
+    C --> D["Preview & Verify Data Sheet (Duplicate & GST Check)"]
+    D --> E{"Save to Ledger?"}
+    E -- "Retake" --> B
+    E -- "Save" --> F["Save to Cloud Firestore (billDb.js)"]
+    F --> G["Ledger, Filters, Calendar & PDF/CSV/Excel Export"]
 ```
 
 ---
