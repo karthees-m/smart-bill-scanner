@@ -1,14 +1,31 @@
-# BillScan — Smart Receipt Scanner & GST Expense Ledger
+<div align="center">
 
-[![React](https://img.shields.io/badge/React-19-0f766e?logo=react&logoColor=white)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-8-115e59?logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-0f766e?logo=firebase&logoColor=white)](https://firebase.google.com/)
-[![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-14b8a6)](https://vite-pwa-org.netlify.app/)
-[![Deployment](https://img.shields.io/badge/Deployed%20On-Vercel-0f172a?logo=vercel&logoColor=white)](https://vercel.com/)
+# BillScan
+
+### Smart Receipt Scanner & GST Expense Ledger (PWA)
+
+[![React](https://img.shields.io/badge/React-19-0f766e?style=for-the-badge&logo=react&logoColor=white)](https://react.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8-115e59?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Firebase](https://img.shields.io/badge/Firebase-Auth%20%26%20Firestore-0f766e?style=for-the-badge&logo=firebase&logoColor=white)](https://firebase.google.com/)
+[![PWA](https://img.shields.io/badge/PWA-Offline%20Ready-14b8a6?style=for-the-badge)](https://vite-pwa-org.netlify.app/)
+[![Vercel](https://img.shields.io/badge/Vercel-Live%20App-0f172a?style=for-the-badge&logo=vercel&logoColor=white)](https://smart-bill-scanner.vercel.app/)
 
 A responsive, mobile-first Progressive Web App (PWA) for scanning receipts, extracting vendor, date, GST, and total amounts, managing a cloud-synced expense ledger with sequential daily bill IDs (`BILL-YYYYMMDD-001`), tracking monthly spend on a calendar, and exporting statements to PDF, CSV, and Excel.
 
-**Live App:** [https://smart-bill-scanner.vercel.app/](https://smart-bill-scanner.vercel.app/)
+**[Launch Live App](https://smart-bill-scanner.vercel.app/)** · **[Report an Issue](https://github.com/karthees-m/smart-bill-scanner/issues)**
+
+</div>
+
+---
+
+## Key Highlights
+
+- **Live Receipt Scanner & Upload:** Portrait viewfinder with alignment guides, flash/torch toggle, front & back camera switching, and gallery/file upload.
+- **Automated Receipt Parsing:** Extracts merchant name, bill date, GST amount, and grand total with inline editing before saving.
+- **Smart Validation:** Detects duplicate bills (matching vendor, date, and total) and flags GST amounts exceeding the bill total.
+- **Cloud-Synced Expense Ledger:** Generates sequential daily IDs (`BILL-YYYYMMDD-001`) with instant search, category filters, zoomable receipt inspection, and full CRUD support.
+- **Analytics, Calendar & Exports:** Filter spend by category, payment mode (`UPI`, `Cash`, `Card`), and date range, inspect monthly calendar totals, and export to **PDF**, **CSV**, or **Excel (`.xlsx`)**.
+- **Installable PWA:** Offline service-worker caching, light/dark theme persistence (`billscan_theme`), and one-tap app installation.
 
 ---
 
@@ -16,23 +33,11 @@ A responsive, mobile-first Progressive Web App (PWA) for scanning receipts, extr
 
 ```mermaid
 flowchart LR
-    subgraph Client["Client (React + Vite PWA)"]
-        UI["Navbar, Scanner, Ledger, Filters, Calendar, Profile"]
-        SW["Service Worker & Web Manifest"]
-        OCR["Receipt Extractor (receiptExtractor.js)"]
-    end
-
-    subgraph Cloud["Firebase & Hosting"]
-        Auth["Firebase Auth (Google Sign-In)"]
-        FS["Cloud Firestore (User Bills & Profile)"]
-        Vercel["Vercel Edge & Static Hosting"]
-    end
-
-    UI --> OCR
-    UI --> Auth
-    UI --> FS
-    UI <--> SW
-    Vercel -.-> UI
+    A[React + Vite PWA UI] --> B[Receipt Extractor]
+    A --> C[Firebase Authentication]
+    A --> D[Cloud Firestore]
+    A --> E[Service Worker & Manifest]
+    F[Vercel Edge Hosting] --> A
 ```
 
 ---
@@ -41,20 +46,20 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-    A["Tap to Scan / Upload Receipt"] --> B["Live Camera Viewfinder or File Picker"]
-    B --> C["Capture Photo & Extract Details (Vendor, Date, GST, Total)"]
-    C --> D["Preview & Verify Data Sheet (Duplicate & GST Check)"]
-    D --> E{"Save to Ledger?"}
-    E -- "Retake" --> B
-    E -- "Save" --> F["Save to Cloud Firestore (billDb.js)"]
-    F --> G["Ledger, Filters, Calendar & PDF/CSV/Excel Export"]
+    A[Tap to Scan or Upload Receipt] --> B[Live Camera Viewfinder or File Picker]
+    B --> C[Capture Photo & Extract Vendor, Date, GST, Total]
+    C --> D[Preview Data & Run Duplicate / GST Checks]
+    D --> E{Save to Ledger?}
+    E -->|Retake| B
+    E -->|Save| F[Store in Cloud Firestore]
+    F --> G[Ledger, Filters, Calendar & PDF / CSV / Excel Export]
 ```
 
 ---
 
 ## Core Modules & Capabilities
 
-| Module | File(s) | Key Capabilities |
+| Module | Source File(s) | Key Capabilities |
 | :--- | :--- | :--- |
 | **Navigation Shell** | `src/components/Navbar.jsx`, `src/components/Navbar.css` | Collapsible desktop sidebar, mobile bottom navigation bar, daily bill counter (`Today`), and account status |
 | **Receipt Scanner** | `src/components/Scanner.jsx`, `src/components/Scanner.css` | Live camera viewfinder, torch toggle, front/back camera switch, upload mode, duplicate & GST validation |
@@ -131,16 +136,13 @@ npm run build
 npm run preview
 ```
 
-### 3. Deploy to Vercel
+### 3. Live Deployment
 
-1. Push the repository to GitHub (`main` branch).
-2. Import the repository into **Vercel** and set build command `npm run build` and output directory `dist`.
-3. Add all `VITE_FIREBASE_*` environment variables in **Vercel Project Settings -> Environment Variables**.
-4. Add the deployed `*.vercel.app` domain under **Firebase Console -> Authentication -> Settings -> Authorized domains**.
+Hosted on **Vercel** at [https://smart-bill-scanner.vercel.app/](https://smart-bill-scanner.vercel.app/) with `VITE_FIREBASE_*` environment variables configured for Firebase Auth and Cloud Firestore, and `smart-bill-scanner.vercel.app` registered under Firebase **Authorized domains**.
 
 ---
 
 ## Author
 
 **Kartheeswaran M**  
-GitHub: [https://github.com/karthees-m](https://github.com/karthees-m)
+GitHub: [@karthees-m](https://github.com/karthees-m) · Live Project: [smart-bill-scanner.vercel.app](https://smart-bill-scanner.vercel.app/)
