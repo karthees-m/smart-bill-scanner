@@ -1,6 +1,6 @@
 <div align="center">
 
-# BillScan
+#Smart Bill Scanner
 
 ### Smart Receipt Scanner & GST Expense Ledger (PWA)
 
