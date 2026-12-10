@@ -8,7 +8,7 @@
 
 A responsive, mobile-first Progressive Web App (PWA) for scanning receipts, extracting vendor, date, GST, and total amounts, managing a cloud-synced expense ledger with sequential daily bill IDs (`BILL-YYYYMMDD-001`), tracking monthly spend on a calendar, and exporting statements to PDF, CSV, and Excel.
 
-**Live App:** `[smart-bill-scanner.vercel.app](https://smart-bill-scanner.vercel.app/)`
+**Live App:** <a href = "https://smart-bill-scanner.vercel.app/">
 
 ---
 
