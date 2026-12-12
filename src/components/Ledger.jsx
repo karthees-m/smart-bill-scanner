@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import ExportModal from "./ExportModal";
 import "./Ledger.css";
 
 const CATEGORIES = [
@@ -51,6 +52,7 @@ export default function Ledger({
   const [editSaving, setEditSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [deleting, setDeleting] = useState(false);
+  const [showExportModal, setShowExportModal] = useState(false);
 
   const [editForm, setEditForm] = useState({
     vendor: "",
@@ -88,6 +90,15 @@ export default function Ledger({
       return haystack.includes(q);
     });
   }, [bills, searchQuery, selectedCategory]);
+
+  const handleExportClick = () => {
+    if (guestMode) {
+      triggerAuth?.();
+      return;
+    }
+    onOpenExport?.(filteredBills);
+    setShowExportModal(true);
+  };
 
   const openBillModal = (bill) => {
     setActiveBill(bill);
@@ -186,13 +197,7 @@ export default function Ledger({
           <button
             type="button"
             className="btn-teal"
-            onClick={() => {
-              if (guestMode) {
-                triggerAuth?.();
-                return;
-              }
-              onOpenExport?.(filteredBills);
-            }}
+            onClick={handleExportClick}
           >
             Export ({filteredBills.length})
           </button>
@@ -283,6 +288,12 @@ export default function Ledger({
           })}
         </div>
       )}
+
+      <ExportModal
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
+        bills={filteredBills}
+      />
 
       {activeBill && (
         <div
