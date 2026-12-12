@@ -1,0 +1,144 @@
+.app-footer {
+    background-color: var(--bg-surface);
+    border-top: 1px solid var(--border-hairline);
+    padding: 24px 28px 18px;
+    margin-top: auto;
+    width: 100%;
+}
+
+.footer-inner {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 0.9fr 1.15fr;
+    gap: 24px 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-hairline);
+    align-items: start;
+}
+
+.footer-brand-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.footer-brand-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.footer-brand-name {
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+}
+
+.footer-status-pill {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--accent);
+    background-color: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+}
+
+.footer-tagline {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+    max-width: 380px;
+}
+
+.footer-col-title {
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: 12px;
+}
+
+.footer-link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.footer-link-list a {
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    transition: color 0.15s ease;
+}
+
+.footer-link-list a:hover {
+    color: var(--accent);
+}
+
+.footer-actions-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 240px;
+}
+
+.footer-action-btn {
+    width: 100%;
+    text-align: center;
+}
+
+.footer-bottom {
+    width: 100%;
+    max-width: 100%;
+    margin: 14px auto 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+}
+
+.footer-bottom-note {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--ink-secondary);
+}
+
+@media (max-width: 860px) {
+    .footer-inner {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-brand-col {
+        grid-column: 1 / -1;
+    }
+
+    .footer-actions-stack {
+        max-width: 100%;
+    }
+}
+
+/* Hide Footer on Mobile Screens */
+@media (max-width: 768px) {
+    .app-footer {
+        display: none;
+    }
+}

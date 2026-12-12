@@ -1,0 +1,201 @@
+.filters-panel {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    box-shadow: var(--shadow-card);
+}
+
+.filters-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-hairline);
+    flex-wrap: wrap;
+}
+
+.filters-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+}
+
+.filters-sub {
+    font-size: 0.86rem;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+}
+
+.filters-sort-select {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink-primary);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.filter-buttons {
+    margin-top: 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-chip-btn {
+    appearance: none;
+    font-family: var(--font-sans);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.filter-chip-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--ink-primary);
+}
+
+.filter-chip-btn.is-active {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+}
+
+.date-filter-controls {
+    margin-top: 14px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.date-control-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.date-control-item span {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+}
+
+.date-control-item input {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    color: var(--ink-primary);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 7px 12px;
+}
+
+.filters-scope-bar {
+    margin-top: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.filters-metrics-grid {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.filters-metric-card {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+}
+
+.filters-metric-card span {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+}
+
+.filters-metric-card strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+    margin-top: 4px;
+}
+
+.filters-empty {
+    margin-top: 16px;
+    padding: 28px 16px;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    border: 1px dashed var(--border-strong);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--ink-secondary);
+}
+
+.filters-list {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filters-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-hairline);
+    flex-wrap: wrap;
+}
+
+.filters-item-id {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.filters-item-meta {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+}
+
+.filters-item-amount {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--ink-primary);
+}
+
+@media (max-width: 640px) {
+    .filters-panel {
+        padding: 16px;
+    }
+
+    .filter-controls-grid,
+    .filter-stats-grid {
+        grid-template-columns: 1fr;
+    }
+}
