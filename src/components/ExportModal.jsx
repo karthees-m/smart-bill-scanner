@@ -27,7 +27,7 @@ function getMonthStartIso() {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-01`;
 }
 
-export default function ExportModal({ isOpen, onClose, bills = [] }) {
+export default function ExportModal({ isOpen = true, onClose, bills = [] }) {
   const todayIso = new Date().toISOString().slice(0, 10);
 
   const [format, setFormat] = useState("pdf");
@@ -47,7 +47,7 @@ export default function ExportModal({ isOpen, onClose, bills = [] }) {
     [bills, fromDate, toDate],
   );
 
-  if (!isOpen) return null;
+  if (isOpen === false) return null;
 
   const applyPreset = (preset) => {
     if (preset === "all") {
@@ -96,7 +96,7 @@ export default function ExportModal({ isOpen, onClose, bills = [] }) {
   };
 
   const totalAmount = matchedBills.reduce(
-    (acc, b) => acc + Number(b.totalAmount || 0),
+    (acc, b) => acc + Number(b.totalAmount ?? b.total ?? 0),
     0,
   );
 
